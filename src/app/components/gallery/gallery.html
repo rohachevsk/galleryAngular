@@ -1,0 +1,24 @@
+<main class="gallery-shell">
+  <header class="gallery-header">
+    <h1>Картинная галерея</h1>
+    <p>Нажмите на картину, чтобы посмотреть информацию о ней.</p>
+  </header>
+
+  <section class="gallery-layout">
+    <div class="gallery-list">
+      @for (painting of paintings; track painting.id) {
+        <app-painting-card
+          [painting]="painting"
+          [selected]="painting.id === selectedPainting.id"
+          (selectPainting)="selectPainting($event)"
+        />
+      }
+    </div>
+
+    <app-painting-detail
+      [painting]="selectedPainting"
+      [related]="relatedPaintings"
+      (selectPainting)="selectPainting($event)"
+    />
+  </section>
+</main>

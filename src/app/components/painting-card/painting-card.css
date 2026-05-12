@@ -1,0 +1,32 @@
+.painting-card {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbbbbb;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.painting-card:hover,
+.painting-card.is-selected {
+  border-color: #0066cc;
+}
+
+img {
+  width: 100%;
+  height: 130px;
+  display: block;
+  margin-bottom: 8px;
+  object-fit: cover;
+}
+
+.painting-card__title {
+  display: block;
+  font-weight: 700;
+}
+
+.painting-card__author {
+  display: block;
+  color: #666666;
+  font-size: 14px;
+}

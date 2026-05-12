@@ -1,0 +1,41 @@
+<section class="detail">
+  <img class="detail__image" [src]="painting.imageUrl" [alt]="painting.title">
+
+  <div>
+    <h1>{{ painting.title }}</h1>
+    <p>{{ painting.description }}</p>
+
+    <dl class="facts">
+      <div>
+        <dt>Год создания</dt>
+        <dd>{{ painting.year }}</dd>
+      </div>
+      <div>
+        <dt>Автор</dt>
+        <dd>{{ painting.author }}</dd>
+      </div>
+      <div>
+        <dt>Размеры</dt>
+        <dd>{{ painting | dimensions }}</dd>
+      </div>
+      <div>
+        <dt>Местоположение</dt>
+        <dd>{{ painting.location }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+@if (related.length > 0) {
+  <section class="related">
+    <h2>Другие картины этого автора</h2>
+    <div class="related__grid">
+      @for (item of related; track item.id) {
+        <button class="related__item" type="button" (click)="selectPainting.emit(item.id)">
+          <img [src]="item.thumbnailUrl" [alt]="item.title" loading="lazy">
+          <span>{{ item.title }}</span>
+        </button>
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,10 @@
+<button
+  class="painting-card"
+  type="button"
+  [appSelectedPainting]="selected"
+  (click)="select()"
+>
+  <img [src]="painting.thumbnailUrl" [alt]="painting.title" loading="lazy">
+  <span class="painting-card__title">{{ painting.title }}</span>
+  <span class="painting-card__author">{{ painting.author }}</span>
+</button>

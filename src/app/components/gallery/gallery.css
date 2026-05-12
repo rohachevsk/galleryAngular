@@ -1,0 +1,42 @@
+.gallery-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.gallery-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 10px;
+  color: #222222;
+  font-size: 32px;
+}
+
+.gallery-header p {
+  margin: 0;
+  color: #555555;
+}
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.gallery-list {
+  display: grid;
+  gap: 10px;
+}
+
+@media (max-width: 800px) {
+  .gallery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
